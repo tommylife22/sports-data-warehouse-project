@@ -5,3 +5,9 @@ models:
         data_tests:
           - unique
           - not_null
+  - name: stg_mlb__schedule
+    columns:
+      - name: schedule_key
+        data_tests:
+          - unique
+          - not_null
