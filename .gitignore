@@ -1,2 +1,20 @@
+# secrets
 .env
+.dlt/secrets.toml
+
+# local warehouse files (rebuilt by the pipeline)
+*.duckdb
+*.duckdb.wal
+
+# python
+.venv/
+__pycache__/
+
+# logs and build output
+logs/
+target/
+dbt_packages/
+
+# misc
 .DS_Store
+.github/modernize/

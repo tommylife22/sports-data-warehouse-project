@@ -1,0 +1,7 @@
+models:
+  - name: stg_mlb__teams
+    columns:
+      - name: team_season_key
+        data_tests:
+          - unique
+          - not_null

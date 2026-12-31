@@ -1,0 +1,4 @@
+sources:
+  - name: raw_mlb
+    tables:
+      - name: teams
