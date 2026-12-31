@@ -3,3 +3,6 @@ sources:
     tables:
       - name: teams
       - name: schedule
+      - name: team_boxscores
+      - name: player_boxscores
+      - name: player_boxscores__all_positions

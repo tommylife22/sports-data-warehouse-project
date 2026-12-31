@@ -11,3 +11,27 @@ models:
         data_tests:
           - unique
           - not_null
+  - name: stg_mlb__team_boxscores
+    columns:
+      - name: team_boxscore_key
+        data_tests:
+          - unique
+          - not_null
+  - name: stg_mlb__player_boxscores
+    columns:
+      - name: player_boxscore_key
+        data_tests:
+          - unique
+          - not_null
+  - name: stg_mlb__player_positions
+    columns:
+      - name: player_position_key
+        data_tests:
+          - unique
+          - not_null
+      - name: player_boxscore_key
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_mlb__player_boxscores')
+                field: player_boxscore_key
