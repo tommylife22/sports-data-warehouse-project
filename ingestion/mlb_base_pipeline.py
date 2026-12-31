@@ -10,10 +10,11 @@ DB_PATH = Path(__file__).resolve().parents[1] / "data" / "sports-analytics.duckd
     write_disposition="merge",
     primary_key=["id", "season"]
 )
-def teams(seasons: list[int]):
+def teams(seasons: list[int], sport_ids: list[int]):
     for season in seasons:
         response = requests.get(
-            f"{BASE_URL}/teams", params={"sportId": 1, "season": season}
+            f"{BASE_URL}/teams",
+            params={"sportIds": ",".join(map(str, sport_ids)), "season": season},
         )
         response.raise_for_status()
         yield response.json()["teams"]
@@ -37,9 +38,11 @@ def schedule(start_date: str, end_date: str):
             yield game
             
 @dlt.source
-def mlb_stats_api(seasons: list[int], start_date: str, end_date: str):
+def mlb_stats_api(
+    seasons: list[int], sport_ids: list[int], start_date: str, end_date: str
+):
     return [
-        teams(seasons=seasons),
+        teams(seasons=seasons, sport_ids=sport_ids),
         schedule(start_date=start_date, end_date=end_date),
     ]
         
@@ -51,9 +54,10 @@ if __name__ == "__main__":
     )
 
     source = mlb_stats_api(
-        seasons=[2025, 2026],
-        start_date="2026-04-01",
-        end_date="2026-04-06",
+        seasons=[2020, 2021, 2022, 2023, 2024, 2025, 2026],
+        start_date="2020-01-01",
+        end_date="2026-12-31",
+        sport_ids=[1, 11, 12, 13, 14, 16, 17, 21, 23, 61, 32, 31, 51, 509, 510, 6005, 52, 22, 586, 576]
     )
 
     load_info = pipeline.run(source)

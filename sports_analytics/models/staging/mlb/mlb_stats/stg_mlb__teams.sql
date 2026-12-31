@@ -8,9 +8,11 @@ renamed as (
 
     select
         -- keys
-        abbreviation || '-' || season || '-mlb' as team_season_key,
+        id || '-' || sport__id || '-' || season || '-mlb' as team_season_key,
         id as team_id,
         season,
+        sport__id as sport_id,
+        sport__name as sport_name,
         'mlb' as source,
 
         -- names
